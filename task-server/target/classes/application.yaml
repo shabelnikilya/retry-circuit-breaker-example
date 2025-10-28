@@ -1,0 +1,19 @@
+resilience4j:
+  circuitbreaker:
+    instances:
+      test:
+        slidingWindowType: TIME_BASED
+        slidingWindowSize: 10      # окно 60 секунд (1 минута)
+        minimumNumberOfCalls: 2    # считать при двух или более вызовах
+        failureRateThreshold: 10  # процент ошибок для срабатывания (100% из 2)
+        waitDurationInOpenState: 60s    # время "блока" (например, 60 секунд)
+        permittedNumberOfCallsInHalfOpenState: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,circuitbreakerevents,metrics
+  endpoint:
+    circuitbreakerevents:
+      enabled: true
